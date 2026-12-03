@@ -1,0 +1,46 @@
+=
+title = Clases
+=
+
+## Globales
+
+Varias
+
+## Servidor de cotizaciones (qsv)
+
+# Datos del servidor de cotizaciones.
+
+(Archivo *qsv/qsv.ktt*)
+
+Contiene los siguientes campos:
+
+``text
+id           : Server identifier.
+name         : Server name.
+withCurrent  : If server can read current 'ticks'.
+               ('active', 'inactive' or 'undef')
+withDaily    : If server can read daily quotes.
+               ('active', 'inactive' or 'undef')
+withHistoric : If server can read historic quotes.
+               ('active', 'inactive' or 'undef')``
+
+Donde *withCurrent*, *withDaily* y *withHistoric* pueden tener los siguitentes
+valores:
+
+``text
+active  : La lectura correspondiente está activada.
+inactive: La lectura correspondietne está desactivada.
+undef   : La lectura correspondiente no se ha defindo.``
+
+Se dispone de dos funciones:
+
+- rq
+> Envia una solicitud al servidor indicado y retorna su respuesta.\
+  La solicitud es un diccionario, 'JSONizado' y puesto en _base 64_.\
+  La respuesta es un diccionario 'JSONizado' cuyas claves y valores dependen
+  de cúal sea la solicitud enviada.\
+  La solicitud se envía al programa _Nkut_ llamado *ppmarket*.
+
+- clearTmp
+> Elimina del directorio */tmp* archivos temporales creados por el programa
+  *ppmarket*.

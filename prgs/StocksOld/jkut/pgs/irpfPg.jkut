@@ -1,0 +1,329 @@
+// Copyright 25-Apr-2024 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// IRPF page.
+
+import "libdm/menu";
+import "data/all";
+import "data/year";
+import "data/rann";
+
+import "data/okRc";
+import "data/irpf/rpAll";
+import "data/irpf/rpCo";
+import "data/irpf/rpOpr";
+import "data/irpf/rpBuy";
+import "data/irpf/rpSale";
+import "cts";
+import "global";
+import "i18n";
+
+Q = ui.q;
+II = i18n.tlt;
+
+/// \<domo>, [n] -> ()
+mk = async \wg, yearOp -> {
+  :all All = await all.request();
+  dbKey, OksBase : await client.send({
+    prg: cts.appName,
+    source: "IrpfPg",
+    rq: "idata"
+  });
+  global.dbKeyV! = dbKey;
+
+  rpYear = !yearOp ? All.previousYearId() : yearOp! ;
+
+  Lopts = [];
+  firstV = [true];
+  for (myear = All.yearIds()) {
+    if (firstV!) firstV! = false;
+    else Lopts.push(menu.separator());
+
+    Lopts.push(menu.toption(
+      myear, myear, \ -> mk(wg, [myear]);
+    ));
+  }
+  menuWg = menu.mk(Lopts, [], rpYear);
+
+  yOp = dic.get(All, rpYear);
+  if (!yOp) {
+    ui.alert(i18n.fmt(II("Year %0 not found"), [rpYear]));
+    arr.push(yOp, All[All.previousYearId()]);
+  }
+  :year y = yOp!;
+
+  Oks2 = []; // [<okRc>.]
+  Yoks = []; // [<okRc>.]
+  for (:okRc ok = OksBase)
+    if (ok.date[:4] == y) Yoks.push(ok);
+    else Oks2.push(ok);
+
+  // [<okRc>.], <rpAll>
+  :okRc Yoks2, :rpAll rpIrpf = year.irpf(y, Yoks);
+  :arr Nicks = dic.keys(rpIrpf.Cos);
+  Nicks.filterIn(\n -> {
+    :rpCo repCo = rpIrpf.Cos[n];
+    return arr.size(repCo.Operations) > 1;
+  });
+  Nicks.sort(\n1, n2 -> return n1 < n2;);
+
+  :arr Oks = arr.concat([Oks2, Yoks2]);
+
+  await updateOks(Oks);
+
+  // Control -------------------------------------------------------------------
+
+  // \<domo>, <okRc>, i -> ()
+  setOk = async \button, :okRc ok, value -> {
+    ix = Oks.index(\:okRc ok2 -> return ok2.eq(ok););
+    if (ix != -1) Oks.remove(ix);
+
+    causeOp = null button.getAtt("title");
+    causeV = [!causeOp ? "" : causeOp!];
+
+    if (value != cts.right) {
+      causeOp = ui.prompt(II("Annotation cause:"), causeV!);
+      causeV! = !causeOp ? causeV! : causeOp!;
+
+      button.att("title", causeV!);
+    }
+
+    Oks.push(okRc.mk(ok.nick, ok.date, ok.profits, value, causeV!));
+
+    await updateOks(Oks);
+  };
+
+  // View ----------------------------------------------------------------------
+
+  // \ -> <domo>
+  nicksTrs = \ -> {
+    Trs = [];
+    for (i, n = Nicks) {
+      if (i % 8 == 0) Trs.push(Q("tr"));
+      else Trs.peek().add(Q("td").text("·"));
+      Trs.peek()
+        .add(Q("td")
+          .add(ui.link(\ev -> window.location.href = "#" + "co" + n;)
+          .klass("link")
+          .text(n)))
+      ;
+    }
+    return Trs;
+  };
+
+  // \s, <rpCo> -> [<domo>.]
+  coTrs = \nick, :rpCo co -> {
+    Trs = []; // [<domo>.]
+
+    //\<rpOpr> -> ()
+    addOperation = \:rpOpr op -> {
+      if (!op.saleOp) return;
+
+      for (:rpBuy b = op.Buys) Trs.push(Q("tr")
+        .add(Q("td")
+          .style("color:#801010")
+          .text("A"))
+        .add(Q("td")
+          .text(time.toIso(b.date)))
+        .add(Q("td")
+          .klass("number2")
+          .text(math.toIso(b.stocks, 0)))
+        .add(Q("td")
+          .klass("number")
+          .text(math.toIso(b.value, 2)))
+        .add(Q("td")
+          .klass("number2")
+          .text(math.toIso(b.expenses, 2)))
+        .add(Q("td")
+          .att("colspan", 7))
+      );
+
+      :rpSale s = op.saleOp!;
+
+      fakeOk = okRc.fromSale(nick, s);
+      okOp = Oks.find(\:okRc ok -> return ok.eq(fakeOk););
+      :okRc ok = !okOp ? fakeOk : okOp!;
+      name = ok.mkId();
+
+      btRight = Q("input")
+        .att("type", "radio")
+        .att("name", name)
+        .checked(ok.ok == cts.right)
+      ;
+      btOk = Q("input")
+        .att("type", "radio")
+        .att("name", name)
+        .att("title", ok.ok == cts.ok ? ok.cause : "")
+        .checked(ok.ok == cts.ok)
+      ;
+      btWrong = Q("input")
+        .att("type", "radio")
+        .att("name", name)
+        .att("title", ok.ok == cts.wrong ? ok.cause : "")
+        .checked(ok.ok == cts.wrong)
+      ;
+      btRight.on("click", \ev -> setOk(btRight, ok, cts.right););
+      btOk.on("click", \ev -> {
+        btWrong.att("title", "");
+        setOk(btOk, ok, cts.ok);
+      });
+      btWrong.on("click", \ev -> {
+        btOk.att("title", "");
+        setOk(btWrong, ok, cts.wrong);
+      });
+
+      Trs.push(Q("tr")
+        .add(Q("td")
+          .text("T"))
+        .add(Q("td")
+          .text(time.toIso(s.date)))
+        .add(Q("td")
+          .klass("number2")
+          .text(math.toIso(s.stocks, 0)))
+        .add(Q("td")
+          .klass("number")
+          .text(math.toIso(s.value, 2)))
+        .add(Q("td")
+          .klass("number2")
+          .text(math.toIso(s.expenses, 2)))
+        .add(Q("td")
+          .klass("number2")
+          .text(math.toIso(s.value, 2)))
+        .add(Q("td")
+          .style("color:#801010")
+          .klass("number2")
+          .text(math.toIso(s.acquisition, 2)))
+        .add(Q("td")
+          .klass("number2")
+          .text(s.value >= s.acquisition
+            ? math.toIso(s.value - s.acquisition, 2)
+            : ""))
+        .add(Q("td")
+          .style("color:#801010")
+          .klass("number2")
+          .text(s.value <= s.acquisition
+            ? math.toIso(s.acquisition - s.value, 2)
+            : ""))
+        .add(Q("td")
+          .klass("frame3")
+          .add(btRight))
+        .add(Q("td")
+          .klass("frame")
+          .add(btOk))
+        .add(Q("td")
+          .klass("frame4")
+          .add(btWrong))
+      );
+
+      Trs.push(Q("tr")
+        .add(Q("td")
+          .att("colspan", 12)
+          .html("<hr>"))
+      );
+    };
+
+    for (op = co.Operations[:-1]) addOperation(op);
+
+    Trs.push(Q("tr")
+      .add(Q("td")
+        .att("colspan", 2))
+      .add(Q("td")
+        .klass("number2")
+        .text(math.toIso(co.stocks, 0)))
+      .add(Q("td")
+        .att("colspan", 2))
+      .add(Q("td")
+        .klass("number")
+        .text(co.transmissions > 0 ? math.toIso(co.transmissions, 2) : ""))
+      .add(Q("td")
+        .style("color:#801010")
+        .klass("number")
+        .text(co.acquisitions > 0 ? math.toIso(co.acquisitions, 2) : ""))
+      .add(Q("td")
+        .klass("number")
+        .text(co.profits > 0 ? math.toIso(co.profits, 2) : ""))
+      .add(Q("td")
+        .style("color:#801010")
+        .klass("number")
+        .text(co.losses > 0 ? math.toIso(co.losses, 2) : ""))
+      .add(Q("td")
+        .att("colspan", 3))
+    );
+
+    return Trs;
+  };
+
+  // \ -> [<domo>.]
+  Trs = \ -> {
+    Trs = []; // [<domo>.]
+    for (i, nick = Nicks) {
+      if (i > 0)
+        Trs.push(Q("tr").add(Q("td").att("colspan", 2).html("<hr>")));
+
+      :rpCo repCo = rpIrpf.Cos[nick];
+      Trs.push(Q("tr")
+        .add(Q("td")
+          .att("id", "co" + nick)
+          .style("vertical-align:top")
+          .text(nick))
+        .add(Q("td")
+          .add(Q("table")
+            .klass("border")
+            .adds(coTrs(nick, repCo))))
+      );
+    }
+    return Trs;
+  };
+
+  wg
+    .removeAll()
+    .add(menuWg)
+    .add(Q("div")
+      .klass("head")
+      .text(II("Summary")))
+    .add(Q("table")
+      .klass("border")
+      .att("align", "center")
+      .add(Q("tr")
+        .add(Q("td")
+          .klass("header")
+          .text(II("Profits")))
+        .add(Q("td")
+          .klass("header")
+          .text(II("Losses"))))
+      .add(Q("tr")
+        .add(Q("td")
+          .klass("number")
+          .text(rpIrpf.profits > 0 ? math.toIso(rpIrpf.profits, 2) : ""))
+        .add(Q("td")
+          .style("color:#801010")
+          .klass("number")
+          .text(rpIrpf.losses > 0 ? math.toIso(rpIrpf.losses, 2) : ""))))
+    .add(Q("div")
+      .klass("head")
+      .text(II("Annotations")))
+    .add(Q("table")
+      .klass("border")
+      .att("align", "center")
+      .adds(nicksTrs()))
+    .add(Q("div").klass("separator"))
+    .add(Q("table")
+      .klass("border")
+      .att("align", "center")
+      .adds(Trs())
+    )
+  ;
+
+};
+
+//
+updateOks = async \Oks -> {
+  , dbKey : await client.send({
+    prg: cts.appName,
+    source: "IrpfPg",
+    rq: "update",
+    dbKey: global.dbKeyV!,
+    Oks
+  });
+  global.dbKeyV! = dbKey;
+};

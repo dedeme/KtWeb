@@ -1,0 +1,13 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Sale data definition.
+
+/// Constructor.
+///   date        : Operation date.
+///   stocks      : Stocks.
+///   value       : Efective value (Market value - expenses).
+///   expenses    : Operation expenses
+///   acquisition : Fiscal value of purchasing 'stocks'. ('value' of <rpBuy>)
+/// \n,n,n,n,n -> <rpSale>
+mk : date, stocks, value, expenses, acquisition;

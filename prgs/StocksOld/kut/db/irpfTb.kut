@@ -1,0 +1,25 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Irpf conformities  table.
+
+import "cts";
+import "data/okRc";
+
+fpath = file.cat(cts.dataPath, ["okRc.tb"]);
+
+/// Initializes table.
+/// \ -> ()
+init = \ -> if (!fpath.exists()) write([]);;
+
+/// Reads table.
+/// \ -> [<okRc>.]
+read = \ -> return arr.map(js.r(fpath.read()), okRc.fromJs);;
+
+/// Reads table as JSON string.
+/// \ -> s
+readJs = \ -> return fpath.read();;
+
+/// Writes table.
+/// \[<okRc>.] -> ()
+write = \tb -> fpath.write(js.w(tb));;

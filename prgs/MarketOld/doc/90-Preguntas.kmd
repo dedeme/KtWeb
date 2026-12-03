@@ -1,0 +1,13 @@
+=
+title = Preguntas frecuentes
+=
+
+## Cierre del ejercicio
+
+El procedimiento se realiza reiniciando el servidor cuande el año cambia.
+
+Ver [02-Temporalización.html#Inicio](Inicio del servidor), que ejecuta la
+función [02-Temporalización.html#closeAccountingYear](closeAccountingYear)
+cuando empieza un nuevo año.
+
+

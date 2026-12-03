@@ -1,0 +1,30 @@
+<html>
+  <body>
+    <div>A text
+    <p name='subtext'>Sub <b>text</b> and <b>more</b></p>
+    </div>
+    <p id="i">Another </p>
+<div id="host"></div>
+
+    <script>
+        // Create a shadow root
+        const host = document.getElementById('host');
+        const shadowRoot = host.attachShadow({ mode: 'open' });
+
+        // Add content to the shadow root
+        shadowRoot.innerHTML = `
+            <style>
+                p {
+                    color: blue;
+                    font-weight: bold;
+                }
+                a {
+                }
+            </style>
+            <p>This <i>is</i> inside <i>the</i> shadow DOM!</p>
+        `;
+        const e = document.getElementById('i');
+        i.innerHTML = "Text 2<p style='display:none'>Text 3</p>";
+    </script>
+  </body>
+</html>

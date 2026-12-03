@@ -1,0 +1,45 @@
+=
+title = Objetos
+=
+
+## Calendario
+
+(Archivos *data/calendar/calendar.ktt*, *data/calendar/timetable.ktt* y
+  *data/calendar/mktDay.ktt*)
+
+Calendario de los días y horarios de bolsa.
+
+Sólo hay un calendario en la aplicación y se guarda en la tabla gestionada en
+*db/calendarTb.ktt*.
+
+# Función calendar.isMarketDay
+
+Retorna *true* si el día actual es un día de mercado.
+
+Para ello se descartan los sábados y domingos, así como los dias que figuaran
+en el campo *Holidays* del calendario.
+
+## Función calendar.isOpen
+
+Retorna *true* si en el momento actual el mercado está operando.
+
+Para determinar el horario de apertura se detecta si el día actual es un
+_día especial_ o no.
+
+Si el día no es un día de mercado, se returna *false*.
+
+Esta función se utiliza para activar y desactivar la lectura de cotizaciones
+diarias.
+
+## Función isTimeToWatch
+
+Retorna *true* si se debe utilizar un período de tiempo especial en orden a
+ler las cotizaciones diarias en Internet.
+
+Para ello se utiliza un margen que va desde la _hora de apertura - 1_ a la
+_hora de cierre + 1_.
+
+Para determinar elresultado se detecta si el día actual es un _día especial_ o
+no.
+
+Si el día no es un día de mercado, se returna *false*.

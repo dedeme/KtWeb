@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta name="lang" content="es" />
+<meta name="author" content="ºDeme." />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="stylesheet" href="styles.css" type="text/css" />
+<title>DOC</title>
+
+<script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      DS: "\\displaystyle",
+      EX: "{\\times 10}"
+    }
+  }
+};
+</script>
+
+<script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+<script>
+  function aceConf (ed, mode) {
+    const editor = ace.edit(ed);
+    editor.setTheme("ace/theme/deme");
+    editor.session.setMode("ace/mode/" + mode);
+    editor.getSession().setTabSize(2);
+    editor.getSession().setUseSoftTabs(true);
+    editor.setOptions({
+      readOnly: true,
+      maxLines: 100000
+    });
+  }
+</script>
+</head>
+
+<body>
+<div id='hp:START_PAGE'></div>
+<table class="kmd-main"><tr><td style="text-align:left">
+  <span class="kmd-title">Clases</span>
+  </td><td style="text-align:right">
+  <span class="kmd-title">Documentación de Market.</span>
+</td></tr></table>
+<hr>
+<p style="text-indent: 0px"><a href='80-Objetos.html'>Anterior (Objetos)</a> · <a href="index.html">Índice</a> · <a href='90-Preguntas.html'>Posterior (Preguntas frecuentes)</a></p>
+<hr>
+<p style='text-indent:0px'>
+<a href='#Globales'>Globales</a><br>
+<a href='#Servidor de cotizaciones (qsv)'>Servidor de cotizaciones (qsv)</a>
+</p>
+<hr>
+<a name="Globales"></a>
+<h3>Globales</h3>
+<p>Varias</p>
+<a name="Servidor de cotizaciones (qsv)"></a>
+<h3>Servidor de cotizaciones (qsv)</h3>
+<h4>Datos del servidor de cotizaciones.</h4>
+<p>(Archivo <code>qsv/qsv.ktt</code>)</p>
+<p>Contiene los siguientes campos:</p>
+<div id="aceEditor-0" style="width: 650px;border-radius: 4px;border: 1px solid rgb(0,0,0);">id           : Server identifier.
+name         : Server name.
+withCurrent  : If server can read current 'ticks'.
+               ('active', 'inactive' or 'undef')
+withDaily    : If server can read daily quotes.
+               ('active', 'inactive' or 'undef')
+withHistoric : If server can read historic quotes.
+               ('active', 'inactive' or 'undef')</div>
+<script>aceConf("aceEditor-0", "text");</script>
+<p>Donde <code>withCurrent</code>, <code>withDaily</code> y <code>withHistoric</code> pueden tener los siguitentes
+valores:</p>
+<div id="aceEditor-1" style="width: 650px;border-radius: 4px;border: 1px solid rgb(0,0,0);">active  : La lectura correspondiente está activada.
+inactive: La lectura correspondietne está desactivada.
+undef   : La lectura correspondiente no se ha defindo.</div>
+<script>aceConf("aceEditor-1", "text");</script>
+<p>Se dispone de dos funciones:</p>
+<ol>
+<dt>rq</dt>
+<dd>
+<p>Envia una solicitud al servidor indicado y retorna su respuesta.<br>  La solicitud es un diccionario, 'JSONizado' y puesto en <i>base 64</i>.<br>  La respuesta es un diccionario 'JSONizado' cuyas claves y valores dependen
+  de cúal sea la solicitud enviada.<br>  La solicitud se envía al programa <i>Nkut</i> llamado <code>ppmarket</code>.</p>
+</dd>
+<dt>clearTmp</dt>
+<dd>
+<p>Elimina del directorio <code>/tmp</code> archivos temporales creados por el programa
+  <code>ppmarket</code>.
+</p>
+</dd>
+</ol>
+<hr>
+<p style="text-indent: 0px"><a href='80-Objetos.html'>Anterior (Objetos)</a> · <a href="index.html">Índice</a> · <a href='90-Preguntas.html'>Posterior (Preguntas frecuentes)</a></p>
+<div style="position: fixed;bottom: 0px;right: 10px;cursor: pointer;">
+  <span onclick="location.assign('#hp:START_PAGE');">
+    <img border="0" src="img/up.png" alt="" />
+  </span>
+</div>
+<div id='hp:END_PAGE'></div>
+
+</body>
+</html>

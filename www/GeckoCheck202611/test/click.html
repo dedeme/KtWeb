@@ -1,0 +1,51 @@
+<html>
+  <head>
+    <script>
+      function b1() {
+        d = document.getElementById("d1");
+        d.innerHTML = "<p id='p1'>Insertion 1</p>";
+      }
+      function b2() {
+        d = document.getElementById("d2");
+        d.innerHTML = "<p id='p2'>Insertion 2</p>";
+      }
+      function fnAlert() {
+        alert("Alert text");
+        d = document.getElementById("divAlert");
+        d.innerHTML = "After";
+      }
+      function fnConfirm() {
+        d = document.getElementById("divConfirm");
+        if (confirm("Say yes?")) {
+          d.innerHTML = "Yes";
+        } else {
+          d.innerHTML = "No";
+        }
+      }
+      function fnPrompt() {
+        let d = document.getElementById("divPrompt");
+        d.innerHTML = prompt("Give me a name:", "Peter");
+      }
+    </script>
+  </head>
+  <body>
+  <p>Text 1:</p>
+  <div id="d1"></div>
+  <p>Text 2 :</p>
+  <div id="d2"></div>
+  <p>
+  <button onclick="b1();">button1</button><br>
+  <a href="javascript:b2();">Ver I2</a>
+  </p>
+
+  <div id="divAlert">Before</div>
+  <button id="btAlert" onClick="fnAlert();">Alert</button>
+
+  <div id="divConfirm">Before</div>
+  <button id="btConfirm" onClick="fnConfirm();">Confirm</button>
+
+  <div id="divPrompt">Before</div>
+  <button id="btPrompt" onClick="fnPrompt();">Prompt</button>
+
+  </body>
+</html>

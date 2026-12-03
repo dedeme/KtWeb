@@ -1,0 +1,13 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Complete report data definition.
+
+import "rpCo";
+
+/// Constructor.
+///   Cos    : Companies data.
+///   profits: Total profits.
+///   losses : Total losses.
+/// \{<rpCo>.},n,n -> <rpAll>
+mk : Cos, profits, losses;

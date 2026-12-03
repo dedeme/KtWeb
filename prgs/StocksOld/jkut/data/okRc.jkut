@@ -1,0 +1,40 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Conformity data definition.
+
+import "irpf/rpSale";
+import "cts";
+import "i18n";
+
+II = i18n.tlt;
+
+/// Constructor.
+///   nick   : Company nick.
+///   date   : Transmission date.
+///   profits: Operation profits.
+///   ok     : Conformity with the Tresure.
+///   cause  : Cause when ok is cts.wrong or cts.ok.
+/// \s,s,n,n -> <okRc>
+mk : nick, date, profits, ok, cause;
+
+/// Constructor from sale.
+/// The returned record has 'No checked' as cause and 'cts.wrong' as 'ok'.
+/// \s, <rpSale> -> <okRc>
+fromSale = \nick, :rpSale sale ->
+  return mk(
+    nick, time.toStr(sale.date), sale.value - sale.acquisition,
+    cts.wrong, II("No checked")
+  );;
+
+/// Returns 'eq' if fields nick, date and profits of 'ok1' and 'ok2'are equals.
+/// \<okRc>, <okRc> -> b
+eq = \ok1, ok2 -> return
+  ok1[nick] == ok2[nick] &
+  ok1[date] == ok2[date] &
+  math.eq(ok1[profits], ok2[profits], 2)
+;;
+
+/// Generate an unique identifer of 'ok'.
+/// \<okRc> -> s
+mkId = \ok -> return js.w([ok[nick], ok[date], ok[profits]]);;

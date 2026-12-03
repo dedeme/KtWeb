@@ -1,0 +1,22 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// <okRc> data definition.
+
+/// Constructor.
+///   nick   : Company nick.
+///   date   : Transmission date.
+///   profits: Operation profits.
+///   ok     : Conformity with the Tresure.
+///   cause  : Cause when ok is cts.wrong or cts.ok.
+/// \s,s,f,i,s -> <okRc>
+new : nick, date, profits, ok, cause;
+
+/// \[*.] -> <okRc>
+fromJs = \A -> return [
+    A[nick],
+    A[date],
+    A[profits],
+    math.ftoi(A[ok]),
+    A[cause]
+  ];;

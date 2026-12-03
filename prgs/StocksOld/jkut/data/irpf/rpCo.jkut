@@ -1,0 +1,18 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Company data definition.
+
+import "rpOpr";
+
+/// Constructor.
+///   Operations   : Company operations. The last operation is ever an
+///                  unfinished operation.
+///   stocks       : Final stacks.
+///   cost         : Total buy value of stocks.
+///   transmissions: Final transmissions.
+///   acquisitions : Final acquisitions.
+///   profits      : Final profits.
+///   losses       : Final losses.
+/// \[<rpOpr>.],n,n,n,n -> <rpCo>
+mk : Operations, stocks, cost, transmissions, acquisitions, profits, losses;

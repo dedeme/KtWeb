@@ -1,0 +1,30 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Home page.
+
+import "libKtWeb/rp";
+import "data/okRc";
+import "db/irpfTb";
+import "db";
+
+/// \{*.} -> s
+process = \Rq -> {
+  switch (Rq\rq) {
+    "idata": {
+      return rp.mkJs({
+        dbKey: js.w(db.readKey()),
+        OksBase : irpfTb.readJs()
+      });
+    }
+    "update": {
+      dbKey = db.checkKey(Rq\dbKey);
+      if (dbKey == "") return rp.mkOutdated();
+
+      irpfTb.write(arr.map(Rq\Oks, okRc.fromJs));
+
+      return rp.mk({ dbKey });
+    }
+    default: sys.throw("Value of rq (" + Rq\rq + ") is not valid");
+  }
+};

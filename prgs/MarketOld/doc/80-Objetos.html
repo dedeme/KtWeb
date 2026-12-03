@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta name="lang" content="es" />
+<meta name="author" content="ºDeme." />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="stylesheet" href="styles.css" type="text/css" />
+<title>DOC</title>
+
+<script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      DS: "\\displaystyle",
+      EX: "{\\times 10}"
+    }
+  }
+};
+</script>
+
+<script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+<script>
+  function aceConf (ed, mode) {
+    const editor = ace.edit(ed);
+    editor.setTheme("ace/theme/deme");
+    editor.session.setMode("ace/mode/" + mode);
+    editor.getSession().setTabSize(2);
+    editor.getSession().setUseSoftTabs(true);
+    editor.setOptions({
+      readOnly: true,
+      maxLines: 100000
+    });
+  }
+</script>
+</head>
+
+<body>
+<div id='hp:START_PAGE'></div>
+<table class="kmd-main"><tr><td style="text-align:left">
+  <span class="kmd-title">Objetos</span>
+  </td><td style="text-align:right">
+  <span class="kmd-title">Documentación de Market.</span>
+</td></tr></table>
+<hr>
+<p style="text-indent: 0px"><a href='70-BaseDatos.html'>Anterior (Base de datos)</a> · <a href="index.html">Índice</a> · <a href='81-Clases.html'>Posterior (Clases)</a></p>
+<hr>
+<p style='text-indent:0px'>
+<a href='#Calendario'>Calendario</a><br>
+<a href='#Función calendar.isOpen'>Función calendar.isOpen</a><br>
+<a href='#Función isTimeToWatch'>Función isTimeToWatch</a>
+</p>
+<hr>
+<a name="Calendario"></a>
+<h3>Calendario</h3>
+<p>(Archivos <code>data/calendar/calendar.ktt</code>, <code>data/calendar/timetable.ktt</code> y
+  <code>data/calendar/mktDay.ktt</code>)</p>
+<p>Calendario de los días y horarios de bolsa.</p>
+<p>Sólo hay un calendario en la aplicación y se guarda en la tabla gestionada en
+<code>db/calendarTb.ktt</code>.</p>
+<h4>Función calendar.isMarketDay</h4>
+<p>Retorna <code>true</code> si el día actual es un día de mercado.</p>
+<p>Para ello se descartan los sábados y domingos, así como los dias que figuaran
+en el campo <code>Holidays</code> del calendario.</p>
+<a name="Función calendar.isOpen"></a>
+<h3>Función calendar.isOpen</h3>
+<p>Retorna <code>true</code> si en el momento actual el mercado está operando.</p>
+<p>Para determinar el horario de apertura se detecta si el día actual es un
+<i>día especial</i> o no.</p>
+<p>Si el día no es un día de mercado, se returna <code>false</code>.</p>
+<p>Esta función se utiliza para activar y desactivar la lectura de cotizaciones
+diarias.</p>
+<a name="Función isTimeToWatch"></a>
+<h3>Función isTimeToWatch</h3>
+<p>Retorna <code>true</code> si se debe utilizar un período de tiempo especial en orden a
+ler las cotizaciones diarias en Internet.</p>
+<p>Para ello se utiliza un margen que va desde la <i>hora de apertura - 1</i> a la
+<i>hora de cierre + 1</i>.</p>
+<p>Para determinar elresultado se detecta si el día actual es un <i>día especial</i> o
+no.</p>
+<p>Si el día no es un día de mercado, se returna <code>false</code>.
+</p>
+<hr>
+<p style="text-indent: 0px"><a href='70-BaseDatos.html'>Anterior (Base de datos)</a> · <a href="index.html">Índice</a> · <a href='81-Clases.html'>Posterior (Clases)</a></p>
+<div style="position: fixed;bottom: 0px;right: 10px;cursor: pointer;">
+  <span onclick="location.assign('#hp:START_PAGE');">
+    <img border="0" src="img/up.png" alt="" />
+  </span>
+</div>
+<div id='hp:END_PAGE'></div>
+
+</body>
+</html>

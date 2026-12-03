@@ -1,0 +1,12 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Buy data definition.
+
+/// Constructor.
+///   date    : Operation date.
+///   stocks  : Stocks.
+///   value   : Efective value (Market value + expenses).
+///   expenses: Operation expenses
+/// \s,n,n,n -> <rpBuy>
+mk : date, stocks, value, expenses;

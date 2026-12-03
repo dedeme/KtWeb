@@ -1,0 +1,249 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta name="lang" content="es" />
+<meta name="author" content="ºDeme." />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="stylesheet" href="styles.css" type="text/css" />
+<title>DOC</title>
+
+<script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      DS: "\\displaystyle",
+      EX: "{\\times 10}"
+    }
+  }
+};
+</script>
+
+<script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+<script>
+  function aceConf (ed, mode) {
+    const editor = ace.edit(ed);
+    editor.setTheme("ace/theme/deme");
+    editor.session.setMode("ace/mode/" + mode);
+    editor.getSession().setTabSize(2);
+    editor.getSession().setUseSoftTabs(true);
+    editor.setOptions({
+      readOnly: true,
+      maxLines: 100000
+    });
+  }
+</script>
+</head>
+
+<body>
+<div id='hp:START_PAGE'></div>
+<table class="kmd-main"><tr><td style="text-align:left">
+  <span class="kmd-title">Temporalización</span>
+  </td><td style="text-align:right">
+  <span class="kmd-title">Documentación de Market.</span>
+</td></tr></table>
+<hr>
+<p style="text-indent: 0px"><a href='01-Introduccion.html'>Anterior (Introducción.)</a> · <a href="index.html">Índice</a> · <a href='70-BaseDatos.html'>Posterior (Base de datos)</a></p>
+<hr>
+<p style='text-indent:0px'>
+<a href='#Inicio'>Inicio</a><br>
+<a href='#Función closeAccountingYear'>Función closeAccountingYear</a><br>
+<a href='#Función historicUpdate'>Función historicUpdate</a>
+</p>
+<hr>
+<p>(Archivo <code>sch.ktt</code>)</p>
+<a name="Inicio"></a>
+<h3>Inicio</h3>
+<p>(Función <code>start</code>)</p>
+<p>Se comprueba si ya hay una ejecución de Market en curso. En tal caso se anota
+un mensaje en el registro y se se imprime en la consola. Acto seguido se
+termina el programa.</p>
+<p>Se ejecuta <a href="#Función closeAccountingYear">closeAccountingYear(</a>), que
+actualiza las bases de datos <code>acc/diaries</code> y <code>acc/profits</code>, si se ha dado
+comienzo a un nuevo año.</p>
+<p>Por último se ejecuta el bucle del servidor.</p>
+<h4>Bucle del servidor</h4>
+<p>Utiliza el <a href="80-Objetos.html#calendario">calendario</a> para determinar cúal
+debe ser la duración del retraso del bucle (<code>tmSleep</code>). Dicha duración
+será <code>cts.schedulerWatchingTime</code> o <code>cts.schedulerSleepTime</code>.</p>
+<p>Lee el estado de actividad actual (<code>act</code>).</p>
+<ol>
+<dt>Si es el momento de actualizar los datos históricos:</dt>
+<dd>
+<p>Se actualizan dichos datos (<a href="#Función historicUpdate">historicUpdate</a>) y
+  se establece la actividad actual como <code>cts.sleeping</code>.</p>
+<p>En este punto <i>se reinicia el bucle</i>.</p>
+</dd>
+<dt>Si es un día de mercado:</dt>
+<dd>
+<p><ul>
+    <li>Si <code>act</code> está en estado <code>cts.sleeping</code>:
+      <ul>
+      <li> Si el mercado está abierto:<br>
+           Se activa la lectura de datos diarios y se estable <code>act</code>
+           como <code>cts.active</code>.</li>
+      <li> Si el mercado ha sido cerrado, pero el servidor ha tenido actividad
+              antes de su apertura:<br>
+           Se activa y desactiva la lectura de datos diarios (para registrar los
+           datos del día) y, si la hora es posterior a
+           <code>cts.actFinalQuotes</code>, se actualizan las cotizaciones.<br>
+           Hecho lo anterior, se establece <code>act</code> como
+           <code>cts.sleeping</code>.</li>
+      <li> Si el mercado ha sido cerrado y es la hora de actualizar las
+           cotizaciones:<br>
+           Se actualizan estas y se establece <code>act</code> como
+           <code>cts.sleeping</code>.</li>
+      <li> En otro caso:<br>
+           No se hace nada.</li>
+      </ul></li>
+    <li>En otro caso:
+        <ul>
+        <li>Se actualizan los datos del dia.</li>
+        <li>Si el mercado no está abierto, se desactiva la lectura de datos
+        diarios y se establece la activdad actual como
+        <code>cts.sleeping</code>.</li>
+        </ul></li>
+    </ul>
+    <p>Cuando las actividades realizadas en este apartado finalizan, Se detiene el
+    programa el tiempo de <code>tmSleep</code> y <i>se reinicia el bucle</i>.</p>
+
+</p>
+</dd>
+<dt>En otro caso:</dt>
+<dd>
+<p>Se detiene el programa el tiempo de <code>tmSleep</code> y <i>se reinicia el bucle</i>.</p>
+</dd>
+</ol>
+<a name="Función closeAccountingYear"></a>
+<h3>Función closeAccountingYear</h3>
+<p>Esta función realiza el cierre contable de un año.</p>
+<p>Para lanzarla es preciso reiniciar el servidor cuando el año cambia.</p>
+<p>Es conveniente asegurarse que todas las anotaciones del año que se cierra han
+sido realizadas.</p>
+<p>En el caso de que no sea así, la base datos se puede corregir de la siguiente
+manera:</p>
+<ol>
+<li>
+<p>Eliminar el archivo <code>diaries/<i>últimoAño</i>.db</code>.</p>
+</li>
+<li>
+<p> Recargar la página web (sin reiniciar el servidor)</p>
+</li>
+<li>
+<p> Realizar las modificaciones del año anterior que sean necesarias.</p>
+</li>
+<li>
+<p> Reiniciar el servidor.</p>
+</li>
+</ol>
+<p>Todos los datos del diario del actual ejercicio se perderán.</p>
+<p>Antes del paso '1' se puede hacer una copia del archivo <code>diaries/<i>últimoAño</i>.db</code>
+que se va a eliminar, borrando los asientos de inicialización; para, después del
+proceso, pegar los asientos restantes al nuevo archivo <code>diaries/<i>últimoAño</i>.db</code>.</p>
+<p>También se puede modificar manualmente el primer asiento del archivo
+<code>profits/<i>últimoAño</i>.db</code>.</p>
+<h4>Actualización de "diaries"</h4>
+<p>Si el último año en el directorio <code>acc/diaries</code> es distinto del actual, se
+produce la actualización. Para ello:</p>
+<ol>
+<li>
+<p>Se calcula el libro mayor de los asientos del año que termina. Si hay
+algún error, se registra y se interrumpe la función.</p>
+</li>
+<li>
+<p> Con los datos del mayor se realizan, con fecha de 1 de enero, las siguientes
+   anotaciones:<br>   <br>   &nbsp;&nbsp;- Caja<br>   &nbsp;&nbsp;- Acciones en cartera<br>   &nbsp;&nbsp;- Valores de renta fija en cartera.</p>
+</li>
+</ol>
+<h4>Actualización de "profits"</h4>
+<p>Si el último año en el directorio <code>acc/profits</code> es distinto del actual, se
+produce la actualización. Para ello, con los datos de la última entrada
+en las anotaciones del año que termina, se inicializan:</p>
+<ul>
+<li>
+<p>Total de beneficios. Igual al total de beneficios previo menos el total
+  de beneficios contables previo.</p>
+</li>
+<li>
+<p>Beneficios contables. Igual a 0.</p>
+</li>
+<li>
+<p>Beneficios-riesgo. Igual al beneficio-riesgo previo menos el total
+  de beneficios contables previo.</p>
+</li>
+</ul>
+<a name="Función historicUpdate"></a>
+<h3>Función historicUpdate</h3>
+<p>Esta función realiza el siguiente proceso:</p>
+<ul>
+<li>
+<p>Escribe un aviso en el registro.</p>
+</li>
+<li>
+<p>Elimina los archivos temporales de <i>ppmarket</i> (ver
+  <a href="81-Clases.html#Servidor de cotizaciones (qsv)">data/qsv/qsv.ktt</a>).</p>
+</li>
+<li>
+<p>Obtiene la lista de empresas y de empresas seleccionadas.</p>
+</li>
+<li>
+<p>Actualiza el archivo de cotizaciones históricas: Primero se actualiza
+  la empresa principal y luego todas las demas.</p>
+</li>
+<li>
+<p>Actualiza el histórico del IBEX. Esta operación debe realizar después
+  de la anterior, porque utiliza los datos de la empresa principal como
+  referencia.</p>
+</li>
+<li>
+<p>Actualiza los datos de los inversores (modelo y parámetros de cada
+  empresa).</p>
+</li>
+<li>
+<p>Elimina las empresas e índices no seleccionados que aparezan en el
+  archivo <code>trading/closes.tb</code>.</p>
+</li>
+<li>
+<p>Elimina las empresas no seleccionadas que aparezan en el archivo
+  <code>trading/refs.tb</code>.</p>
+</li>
+<li>
+<p>Elimina las empresas no seleccionadas que aparezan en el archivo
+  <code>daily/cosSel.tb</code>.</p>
+</li>
+<li>
+<p>Actualizan los valores de las empresas en los archivos <code>trading/closes.tb</code>,
+  <code>trading/refs.tb</code> e <code>initRefs.tb</code>.</p>
+</li>
+<li>
+<p>Actualizan los valores de los índices en <code>trading/closes.tb</code> y
+  <code>trading/refs.tb</code></p>
+</li>
+<li>
+<p>Elimina las empresas no seleccionadas en el archivo <code>initRefs.tb</code>.</p>
+</li>
+<li>
+<p>Crea la tabla de valores de renta fija.</p>
+</li>
+<li>
+<p>Crea la tabla de subastas de renta fija.</p>
+</li>
+<li>
+<p>Actualiza la tabla de dividendos.</p>
+</li>
+</ul>
+<hr>
+<p style="text-indent: 0px"><a href='01-Introduccion.html'>Anterior (Introducción.)</a> · <a href="index.html">Índice</a> · <a href='70-BaseDatos.html'>Posterior (Base de datos)</a></p>
+<div style="position: fixed;bottom: 0px;right: 10px;cursor: pointer;">
+  <span onclick="location.assign('#hp:START_PAGE');">
+    <img border="0" src="img/up.png" alt="" />
+  </span>
+</div>
+<div id='hp:END_PAGE'></div>
+
+</body>
+</html>

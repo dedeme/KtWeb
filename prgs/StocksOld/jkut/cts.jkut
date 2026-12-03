@@ -1,0 +1,34 @@
+// Copyright 26-Apr-2024 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// Constants.
+
+Q = ui.q;
+
+/// Application name.
+/// s
+appName = "Stocks";
+/// Application version.
+/// s
+version = "2024.04";
+/// Page foot.
+/// <domo>
+foot = Q("table")
+  .klass("main")
+  .add(Q("tr")
+    .add(Q("td")
+      .add(Q("hr"))))
+  .add(Q("tr")
+    .add(Q("td")
+      .style("text-align: right;color:#808080;font-size:x-small;")
+      .html(str.fmt("- © ºDeme. %v (%v) -", [appName, version]))))
+;
+
+/// s
+initialYear = "2020";
+/// Report type
+/// [n.]
+withFees, withoutFees=;
+/// Oks values for '<okRc>'
+/// n
+wrong, right, ok=;

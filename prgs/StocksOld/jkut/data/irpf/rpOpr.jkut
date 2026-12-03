@@ -1,0 +1,15 @@
+// Copyright 08-May-2026 ºDeme
+// GNU General Public License - V3 <http://www.gnu.org/licenses/>
+
+/// IRPF operation data definition.
+
+import "rpSale";
+import "rpBuy";
+
+/// Constructor.
+/// A operation starts with values '[], []' and not is finished until 'saleOp'
+/// has a value.
+///   Buys  : Operation buys.
+///   saleOp: Operation sale. If it is empty the opreation is not finished yet.
+/// \[<rpBuy>.],([<rpSale>]|[]) -> <rpOpr>
+mk : Buys, saleOp;

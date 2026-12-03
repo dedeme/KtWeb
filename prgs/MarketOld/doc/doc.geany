@@ -1,0 +1,75 @@
+[file_prefs]
+final_new_line=true
+ensure_convert_new_lines=false
+strip_trailing_spaces=true
+replace_tabs=false
+
+[indentation]
+indent_width=2
+indent_type=0
+indent_hard_tab_width=8
+detect_indent=false
+detect_indent_width=false
+indent_mode=2
+
+[project]
+name=Doc
+base_path=./
+description=
+file_patterns=
+
+[long line marker]
+long_line_behaviour=1
+long_line_column=80
+
+[build-menu]
+NF_00_LB=Browser
+NF_00_CM=firefox index.html
+NF_00_WD=%p
+NF_01_LB=Compilar obje_tivo personalizado...
+NF_01_CM=
+NF_01_WD=
+NF_02_LB=
+NF_02_CM=
+NF_02_WD=
+NF_03_LB=
+NF_03_CM=
+NF_03_WD=
+EX_00_LB=
+EX_00_CM=
+EX_00_WD=
+EX_01_LB=
+EX_01_CM=
+EX_01_WD=
+filetypes=Kut;Markdown;
+KutFT_00_LB=Check
+KutFT_00_CM=kut -c kmarkdown
+KutFT_00_WD=%p
+KutFT_01_LB=Run
+KutFT_01_CM=cd tests;kut ../kmarkdown
+KutFT_01_WD=%p
+MarkdownFT_00_LB=Run
+MarkdownFT_00_CM=kmarkdown
+MarkdownFT_00_WD=%p
+MarkdownFT_01_LB=Directory
+MarkdownFT_01_CM=thunar &
+MarkdownFT_01_WD=%p
+MarkdownFT_02_LB=
+MarkdownFT_02_CM=
+MarkdownFT_02_WD=
+
+[files]
+current_page=2
+FILE_NAME_0=0;Markdown;0;EUTF-8;0;1;0;%2Fdm%2FKtWeb%2Fprgs%2FMarket%2Fdoc%2F70-BaseDatos.kmd;0;2
+FILE_NAME_1=0;HTML;0;EUTF-8;0;1;0;%2Fdm%2FKtWeb%2Fprgs%2FMarket%2Fdoc%2F000header.html;0;2
+FILE_NAME_2=0;HTML;0;EUTF-8;0;1;0;%2Fdm%2FKtWeb%2Fprgs%2FMarket%2Fdoc%2F80-Objetos.html;0;2
+
+[editor]
+line_wrapping=false
+line_break_column=80
+auto_continue_multiline=false
+
+[VTE]
+last_dir=/home/deme/.local/share/Trash/files
+
+[prjorg]

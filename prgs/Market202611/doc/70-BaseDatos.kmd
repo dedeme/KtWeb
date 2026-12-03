@@ -1,0 +1,13 @@
+=
+title = Base de datos
+=
+
+## CalendarTb.ktt
+
+- Archivo
+> *calendar.tb*
+
+- Datos
+> [80-Objetos.html#calendario](data/calendar/calendar)
+
+Guarda los datos del calendario de la aplicación.
